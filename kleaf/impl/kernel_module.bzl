@@ -620,6 +620,12 @@ def _kernel_module_impl(ctx):
              # Grab *.cmd
                {grab_cmd_cmd}
              # Move Module.symvers
+	       [[ -f ${{OUT_DIR}}/${{ext_mod_rel}}/ms.txt ]] && rm ${{OUT_DIR}}/${{ext_mod_rel}}/ms.txt
+	       touch ${{OUT_DIR}}/${{ext_mod_rel}}/ms.txt
+	       for ms in `find ${{OUT_DIR}}/${{ext_mod_rel}} -type f -name Module.symvers`; do
+	           cat ${{ms}} >> ${{OUT_DIR}}/${{ext_mod_rel}}/ms.txt
+	       done
+	       cp ${{OUT_DIR}}/${{ext_mod_rel}}/ms.txt ${{OUT_DIR}}/${{ext_mod_rel}}/Module.symvers
                rsync -aL ${{OUT_DIR}}/${{ext_mod_rel}}/Module.symvers {module_symvers}
              # Grab and then drop modules.order
                {grab_modules_order_cmd}

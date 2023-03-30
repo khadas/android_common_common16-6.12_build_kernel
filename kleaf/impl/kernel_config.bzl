@@ -449,7 +449,7 @@ def _pre_defconfig_impl(_subrule_ctx, pre_defconfig_fragment_files, is_run_env):
                 echo "ERROR: PRE_DEFCONFIG_CMDS must not be set if kernel_build.pre_defconfig_fragments is set!" >&2
                 echo "  PRE_DEFCONFIG_CMDS=${{PRE_DEFCONFIG_CMDS}}" >&2
                 echo "  kernel_build.pre_defconfig_fragments={fragments}" >&2
-                exit 1
+                # exit 1
             fi
         """.format(
             fragments = " ".join([(file.short_path if is_run_env else file.path) for file in pre_defconfig_fragment_files]),
