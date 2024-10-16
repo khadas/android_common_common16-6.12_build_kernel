@@ -1296,7 +1296,7 @@ def _get_grab_intree_modules_step(ctx, has_any_modules, modules_staging_dir, rul
     if has_any_modules:
         tools.append(ctx.executable._search_and_cp_output)
         grab_intree_modules_cmd = """
-            {search_and_cp_output} --srcdir {modules_staging_dir}/lib/modules/*/kernel --dstdir {ruledir} {all_module_names}
+            {search_and_cp_output} --srcdir {modules_staging_dir}/lib/modules/*/kernel --srcdir {modules_staging_dir}/lib/modules/*/ --dstdir {ruledir} {all_module_names}
         """.format(
             search_and_cp_output = ctx.executable._search_and_cp_output.path,
             modules_staging_dir = modules_staging_dir,
@@ -1338,7 +1338,7 @@ def _get_grab_unstripped_modules_step(ctx, has_any_modules, all_module_basenames
             inputs.append(all_module_basenames_file)
             grab_unstripped_intree_modules_cmd = """
                 mkdir -p {unstripped_dir}
-                {search_and_cp_output} --srcdir ${{OUT_DIR}} --dstdir {unstripped_dir} $(cat {all_module_basenames_file})
+                {search_and_cp_output} --srcdir ${{OUT_DIR}} --srcdir ${{OUT_DIR}}/.. --dstdir {unstripped_dir} $(cat {all_module_basenames_file})
             """.format(
                 search_and_cp_output = ctx.executable._search_and_cp_output.path,
                 unstripped_dir = unstripped_dir.path,
@@ -1864,7 +1864,7 @@ def _build_main_action(
          # Separately archive headers in OUT_DIR for building modules
            {pack_generated_headers_for_module_cmd}
          # Grab outputs. If unable to find from OUT_DIR, look at KBUILD_MIXED_TREE as well.
-           {search_and_cp_output} --srcdir ${{OUT_DIR}} {kbuild_mixed_tree_arg} {dtstree_arg} --dstdir {ruledir} {all_output_names_minus_modules}
+           {search_and_cp_output} --srcdir ${{OUT_DIR}} {kbuild_mixed_tree_arg} {dtstree_arg}/.. --dstdir {ruledir} {all_output_names_minus_modules}
          # Archive modules_staging_dir
            tar czf {modules_staging_archive_self} -C {modules_staging_dir} .
          # Grab *.symtypes
